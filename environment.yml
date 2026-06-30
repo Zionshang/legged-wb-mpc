@@ -1,0 +1,16 @@
+name: wbmpc
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - aligator=0.19.0
+  - yaml-cpp
+  - gcc_linux-64
+  - gxx_linux-64
+  - cmake
+  - python=3.10
+  - numpy
+  # for unitree_mujoco
+  - glfw
+  - spdlog
+  - libgl-devel

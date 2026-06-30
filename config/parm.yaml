@@ -1,0 +1,55 @@
+# weight setting
+w_basepos: [80, 80, 1500, 300, 300, 100]
+w_basevel: [10, 10, 100, 30, 30, 10]
+w_baseacc: [1e-8, 1e-8, 1e-8]
+w_legpos: [2, 2, 2]
+w_legvel: [0.01, 0.01, 0.005]
+w_foot: [0, 0, 500]
+w_force: [0.001, 0.001, 0.001]
+w_legacc: [1e-8, 1e-8, 1e-8]
+w_legtau: [1e-4, 1e-4, 1e-4]
+
+# mpc setting
+ocp_variant: CFWD   # FWD / ID / CID / CFWD
+num_steps: 50    # number of steps in the prediction horizon
+timestep: 0.0125   # timestep in the prediction horizon
+max_iter: 1      # maximum number of iterations in ddp solver
+num_threads: 8   # number of threads in ddp solver
+mpc_loop_period: 0.0125   # MPC thread loop period (s)
+tol: 1e-4        # proxddp tolerance
+mu_init: 1e-8    # proxddp initial regularization
+gait_type: trot  # gait schedule type
+gait_period: 0.5 # gait period (s)
+foot_max_swing_height: 0.1 # foot planner max swing height (m)
+time_verbose: true # print MPC timing statistics at shutdown
+
+# joint PD gains for low-level tracking in MPC mode
+# must be size 3: [hip, thigh, calf]
+joint_kp: [50, 50, 50]
+joint_kd: [2, 2, 2]
+contact_baumgarte_kp: [0, 0, 0]
+contact_baumgarte_kd: [100, 100, 100]
+
+# dynamic setting
+friction: 0.8
+kinematics_limits: false
+torque_limits: true
+collision_avoidance: true
+collision_min_distance: 0.02
+collision_pairs:
+  - [FL_foot, RL_foot]
+  - [FR_foot, RR_foot]
+
+# robot setting
+default_configuration: [0.0, 0.0, 0.34,
+                        0.0, 0.0, 0.0, 1.0,
+                        0.0, 0.785, -1.44,
+                        0.0, 0.785, -1.44,
+                        0.0, 0.785, -1.44,
+                        0.0, 0.785, -1.44]
+
+foot_link_names:
+  - FL_foot
+  - FR_foot
+  - RL_foot
+  - RR_foot

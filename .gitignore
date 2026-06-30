@@ -1,0 +1,11 @@
+.vscode
+build
+simulate/build
+simulate/mujoco
+log/**
+__pycache__
+*.so
+data/**
+results
+.codex
+.agents
