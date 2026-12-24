@@ -1,0 +1,5 @@
+.git
+doc
+build
+simulate/build
+simulate/mujoco
